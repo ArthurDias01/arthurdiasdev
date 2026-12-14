@@ -209,11 +209,13 @@ function parseWriting(slug: string, raw: string): WritingEntry {
       (data.readingTime as string) ?? readingTimeFromText(body),
     tags: parseTags(data.tags),
     draft: Boolean(data.draft),
+    lang: (data.lang as string) ?? "en",
+    translation: data.translation as string | undefined,
     body,
   };
 }
 
-/** Published writing entries, newest first. */
+/** Published writing entries in every language, newest first. Lists show only `lang: en`. */
 export const getWritings = cache(async (): Promise<WritingEntry[]> => {
   const dir = join(CONTENT_DIR, "writing");
   const files = listDir(dir);

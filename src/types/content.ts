@@ -58,5 +58,9 @@ export interface WritingEntry {
   readingTime: string;
   tags: string[];
   draft: boolean;
+  /** BCP 47 language tag; defaults to "en". */
+  lang: string;
+  /** Slug of the same post in the other language, if any. */
+  translation?: string;
   body: string;
 }

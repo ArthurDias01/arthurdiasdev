@@ -1,0 +1,159 @@
+---
+title: "How I run a startup's Instagram with a team of AI agents"
+description: "The architecture, the thinking and the early lessons behind an AI-agent marketing operation for BoldVault."
+date: 2026-12-14
+translation: boldvault-ai-marketing-automation-pt-br
+tags: [ai, agents, marketing, automation]
+---
+Marketing a small startup on Instagram eats time. You need ideas every day, copy that sounds human, visuals that match the brand, facts that hold up, and a schedule that hits the right hours. For a while I did all of it by hand, and it showed. Posts went out late or not at all.
+
+So I built a small marketing team made of AI agents. They plan, write, check, render and schedule. I stay in the loop as the one person who says yes or no.
+
+This post walks through how it works at a high level: the roles, the flow, the rules, and what I learned. I'm keeping the implementation details to myself, because I now set this up for other businesses. But the thinking is worth sharing.
+
+## The brand and the audience
+
+BoldVault is the company behind Central Tracker, an app where immigration applicants track their USCIS or EOIR case, key dates and documents, and choose a law firm to work with. There is also a B2B side, Central Tracker for Firms, built for law firms.
+
+The Instagram account (@_boldvault) posts in Brazilian Portuguese. Every post speaks to one audience only: applicants or firms. Never both. That single rule shapes almost every decision downstream, from the hook to the call to action.
+
+Immigration is also a sensitive topic. People make real decisions based on what they read. A wrong date or a sloppy claim does damage, so accuracy had to be designed in from the start.
+
+## Why a team instead of one agent
+
+My first attempt was one assistant that did everything. It could write a decent caption, but it also forgot brand rules, drifted in tone, and checked its own work with the same blind spots it used to write it.
+
+Splitting the job into specialized roles fixed most of that. Each agent has a narrow job, its own standing instructions, and a clear handoff. When one of them gets something wrong, I know where to look.
+
+Here is the current team:
+
+- **Marketing Coordinator.** The orchestrator. It plans the day, briefs the other agents, runs the render, handles scheduling and follows up after posting.
+- **Copywriter.** Drafts captions, on-screen text and voiceover scripts.
+- **Copy Checker.** Reviews every caption, voiceover line and on-screen phrase against the brand rules, readability and reach.
+- **Fact Checker.** Verifies every immigration and legal claim against primary sources.
+- **Positioning specialist.** Keeps the messaging tied to who we serve and why they should care.
+- **Competitive Watch.** Keeps an eye on what others in the space are saying and shipping.
+- **Engagement Research.** Studies peers and competitors to find the posting times and formats that work for this kind of audience.
+- **Engagement Analyst.** Reads post performance from the scheduling tool and reports back.
+- **Daily trend routine.** Scans the news every morning and proposes post ideas.
+
+Each one is an assistant with focused instructions, memory and a few tools. Most of the value is in the handoffs.
+
+## The flow, end to end
+
+In short: a morning trend scan feeds two or three ideas, I pick one, it gets written and checked, rendered, QA'd, approved by me, scheduled, and its results feed the next round of planning. Here is each step.
+
+### 1. Ideas come to me
+
+Each morning a scheduled routine scans the news for topics that matter to our audiences. The coordinator turns that into two or three concrete post options, each with an angle and a target audience. I pick one, usually in under a minute. That is the only creative decision I have to make most days.
+
+### 2. Writing and checking
+
+The Copywriter drafts the caption, the on-screen text and the voiceover. Then the draft goes through two review loops.
+
+The Copy Checker looks for anything off brand: tone, length, readability, mixed languages, hooks that bury the point, and the usual signs of AI writing. Portuguese has its own set of those tells, and generic AI copy in Portuguese reads stiff fast. So there is a dedicated set of "unslop" rules for it.
+
+The Fact Checker takes every claim about visas, deadlines, fees or procedures and checks it against primary sources. If a claim can't be backed, it gets cut or rewritten. Drafts loop back to the Copywriter until both checkers pass them.
+
+### 3. Images without text
+
+The visuals start with an image model, but I never let it write text. Image models still mangle letters, and even when they don't, you lose control over size, position and brand fonts.
+
+So the model only generates clean background plates. All text goes on top later, in a step I fully control.
+
+### 4. Rendering the reel
+
+A custom renderer takes those plates and composites brand text, the logo and information cards on top. It adds a neural text-to-speech voiceover and outputs a vertical reel ready for Instagram.
+
+Because the text layer is deterministic, every reel follows the same type scale, colors and layout rules. The output looks consistent from one reel to the next.
+
+### 5. Automated QA
+
+Before anything reaches me, the reel goes through a few checks:
+
+- A preview inside a phone frame, to confirm nothing important sits under Instagram's buttons, captions or profile bar.
+- Frame-by-frame checks for overlapping elements.
+- An AI review of the finished video that watches and listens like a viewer would.
+
+That last check catches more than I expected. One example: a Portuguese voice reading "for Firms" can come out sounding wrong, since it tries to pronounce English words with Portuguese rules. The review flags that, and the fix gets applied before I ever hear it.
+
+### 6. My approval
+
+Nothing publishes without my explicit yes. I see the final reel, the caption and the planned time. I approve it, or I send a note and it goes back through the loop.
+
+This is the most important part of the whole system. The agents do the work, but the brand is still mine, and so is the responsibility for what it says.
+
+### 7. Scheduling at the right time
+
+Approved reels go to a social scheduler, Postiz, at slots chosen from the engagement research. The research agent looked at how similar accounts and competitors perform across days and hours, so the schedule follows evidence instead of guesses.
+
+### 8. After it goes live
+
+A follow-up routine confirms the reel actually went live. Then it shares it by DM with a small circle of supporters, which helps with early reach. Later, the Engagement Analyst pulls performance data from the scheduler, and those results feed the next round of planning.
+
+## Brand rules as standing memory
+
+The thing that makes this improve over time is memory. Every time I give feedback that should apply to future posts, it becomes a standing rule that the relevant agents carry forward.
+
+A few examples from the current rulebook:
+
+- Reels only, one idea per frame, large type.
+- Alternate light and dark posts in brand colors, so the grid has rhythm.
+- Static shots. No zoom, no drift.
+- Hard cuts, with transitions only when the story changes acts.
+- Keep text inside safe zones, clear of the Instagram interface.
+- No legal advice, and a disclaimer on every post.
+- One language and one audience per post.
+- Unslop rules that strip AI tells from the Portuguese copy.
+
+Most of these started as a correction I made once. Now I don't have to make them again. The system gets better because my feedback sticks.
+
+## What a day looks like
+
+On one recent day, the routine surfaced a handful of topics and I picked three. By the end of the day there were three reels planned, written, checked, rendered, approved and scheduled into researched evening slots:
+
+- One on the latest Visa Bulletin, for applicants.
+- One on RFE deadlines and what to do when you get one, for applicants.
+- One on a proposed change to premium processing, aimed at law firms.
+
+My part was choosing the topics, reviewing three finished reels and saying yes. Everything else ran without me.
+
+## What I learned
+
+**Specialized checkers beat one do-everything agent.** A reviewer with one job and fresh context catches mistakes the writer can't see.
+
+**Keep the human as the approval gate.** Automation should remove busywork. It shouldn't remove judgment. One clear yes or no at the end keeps quality and accountability in place.
+
+**Turn feedback into durable rules.** If you correct the same thing twice, the system isn't learning. Write it down where the agents will read it every time.
+
+**Generate images without text, then add text deterministically.** You get clean visuals and full control over the part that carries the message.
+
+**Verify facts against primary sources.** Especially in a field like immigration. A confident wrong answer is worse than no post.
+
+**Research timing before you schedule.** Posting when your audience is around is cheap to get right and expensive to ignore.
+
+## What's next
+
+Two additions are on my list, both aimed at giving the brand a more human presence without breaking the process above.
+
+### A brand avatar with HeyGen
+
+The idea is a consistent AI presenter who becomes the face of the brand. It would be built from a photo or footage of a real person who has given clear consent to be used this way.
+
+That presenter could deliver short explainers: what a new Visa Bulletin means, how to read a case status, what firms should watch next month. The same video could be localized and dubbed into English, Spanish and Portuguese, which matters a lot for an audience that lives between languages.
+
+A few things have to be right before this goes live. Consent has to be explicit and documented. Viewers should always know the presenter is AI, so disclosure is part of every video. And the avatar goes through the same pipeline as everything else: copy checks, fact checks, QA and my approval. A new format doesn't get to skip the gate.
+
+### A recognizable voice with ElevenLabs
+
+Right now the reels use a stock text-to-speech voice. It works, but it doesn't sound like anyone in particular. The next step is a custom or cloned brand voice, created with the proper rights and consent, that replaces the stock one.
+
+The goal is consistency. The same voice across reels, avatar videos and languages, so people recognize the brand by ear. A pronunciation dictionary for product names and English terms would also put an end to problems like "for Firms" sounding off in Portuguese.
+
+There are risks to manage here too. Likeness and voice rights need to be clear and in writing. Platforms increasingly apply AI-disclosure labels, and the content should be honest about it upfront. And cost goes up as volume grows, so it needs to earn its place against the stock voice.
+
+## Want this for your business?
+
+What I've described took a lot of iteration to get right: the roles, the handoffs, the rules, the QA and the guardrails. The structure carries over to other brands and other industries.
+
+I now set this up for businesses that want a steady, on-brand social presence without hiring a full content team, and without giving up control over what gets published. If that sounds useful, get in touch through [arthurdias.dev](https://arthurdias.dev).

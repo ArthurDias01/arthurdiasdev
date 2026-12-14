@@ -22,7 +22,16 @@ export async function generateMetadata({
   return {
     title: entry.title,
     description: entry.description,
-    alternates: { canonical: `https://arthurdias.dev/writing/${slug}` },
+    alternates: {
+      canonical: `https://arthurdias.dev/writing/${slug}`,
+      ...(entry.translation && {
+        languages: {
+          [entry.lang]: `https://arthurdias.dev/writing/${slug}`,
+          [entry.lang === "en" ? "pt-BR" : "en"]:
+            `https://arthurdias.dev/writing/${entry.translation}`,
+        },
+      }),
+    },
   };
 }
 
@@ -31,25 +40,40 @@ export default async function WritingArticlePage({ params }: PageProps) {
   const entry = await getWriting(slug);
   if (!entry) notFound();
 
-  const date = new Intl.DateTimeFormat("en-US", {
+  const isPt = entry.lang === "pt-BR";
+  const date = new Intl.DateTimeFormat(isPt ? "pt-BR" : "en-US", {
     year: "numeric",
     month: "long",
     day: "numeric",
+    timeZone: "UTC",
   }).format(new Date(entry.date));
 
   return (
-    <article className="py-16 md:py-24">
+    <article lang={entry.lang} className="py-16 md:py-24">
       <Link
         href="/writing"
         className="link-underline text-[0.7rem] uppercase tracking-label text-muted"
       >
-        ← Writing
+        ← {isPt ? "Artigos" : "Writing"}
       </Link>
       <header className="mt-10 max-w-2xl border-b border-rule pb-10">
         <p className="text-[0.7rem] uppercase tracking-label text-muted">
           <time dateTime={entry.date}>{date}</time>
           <span aria-hidden> · </span>
           {entry.readingTime}
+          {entry.translation ? (
+            <>
+              <span aria-hidden> · </span>
+              <Link
+                href={`/writing/${entry.translation}`}
+                hrefLang={isPt ? "en" : "pt-BR"}
+                lang={isPt ? "en" : "pt-BR"}
+                className="link-underline text-copper"
+              >
+                {isPt ? "Read in English" : "Leia em português"}
+              </Link>
+            </>
+          ) : null}
         </p>
         <h1 className="mt-5 font-display text-4xl leading-tight text-ink md:text-5xl">
           {entry.title}

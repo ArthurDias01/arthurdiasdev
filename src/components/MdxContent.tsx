@@ -3,7 +3,7 @@ import Image from "next/image";
 
 const baseComponents = {
   p: (props: React.HTMLAttributes<HTMLParagraphElement>) => (
-    <p className="text-muted" {...props} />
+    <p className="my-4 text-muted" {...props} />
   ),
   a: (props: React.AnchorHTMLAttributes<HTMLAnchorElement>) => (
     <a
