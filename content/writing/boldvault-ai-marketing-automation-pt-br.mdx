@@ -1,0 +1,180 @@
+---
+title: "Como eu cuido do Instagram de uma startup com um time de agentes de IA"
+description: "A arquitetura, o raciocínio e as primeiras lições de uma operação de marketing feita por agentes de IA para a BoldVault."
+date: 2026-12-14
+lang: pt-BR
+translation: boldvault-ai-marketing-automation
+readingTime: 9 min de leitura
+tags: [ai, agents, marketing, automation]
+---
+Fazer marketing de uma startup pequena no Instagram consome tempo. Você precisa de ideias todo dia, de texto que soe humano, de imagens que combinem com a marca, de fatos que se sustentem e de uma agenda que acerte os horários. Por um tempo eu fiz tudo isso na mão, e deu para perceber. Os posts saíam atrasados ou nem saíam.
+
+Então montei um pequeno time de marketing feito de agentes de IA. Eles planejam, escrevem, revisam, renderizam e agendam. Eu continuo no processo como a única pessoa que diz sim ou não.
+
+Este post mostra como tudo funciona em alto nível: os papéis, o fluxo, as regras e o que eu aprendi. Os detalhes de implementação ficam comigo, porque hoje eu monto esse sistema para outras empresas. Mas o raciocínio vale a pena compartilhar.
+
+## A marca e o público
+
+A BoldVault é a empresa por trás do Central Tracker, um app em que quem está em processo de imigração acompanha o caso no USCIS ou no EOIR, as datas importantes e os documentos, e escolhe um escritório de advocacia para trabalhar junto. Também existe um lado B2B, o Central Tracker for Firms, feito para escritórios de advocacia.
+
+A conta no Instagram (@_boldvault) publica em português do Brasil. Cada post fala com um público só: imigrantes ou escritórios. Nunca os dois. Essa regra simples define quase todas as decisões seguintes, do gancho à chamada para ação.
+
+Imigração também é um tema sensível. As pessoas tomam decisões reais com base no que leem. Uma data errada ou uma afirmação descuidada causa estrago, então a precisão precisou fazer parte do projeto desde o começo.
+
+## Por que um time e não um agente só
+
+Minha primeira tentativa foi um único assistente que fazia tudo. Ele escrevia uma legenda razoável, mas esquecia as regras da marca, mudava de tom e revisava o próprio trabalho com os mesmos pontos cegos que tinha usado para escrever.
+
+Dividir o trabalho em papéis especializados resolveu a maior parte disso. Cada agente tem uma função estreita, instruções próprias e uma passagem de bastão clara. Quando um deles erra, eu sei onde procurar.
+
+Este é o time atual:
+
+- **Coordenador de Marketing.** O orquestrador. Planeja o dia, passa as tarefas para os outros agentes, roda a renderização, cuida do agendamento e acompanha o post depois que ele sai.
+- **Redator.** Escreve legendas, textos na tela e roteiros de narração.
+- **Revisor de Texto.** Confere cada legenda, fala da narração e frase na tela contra as regras da marca, a legibilidade e o alcance.
+- **Checador de Fatos.** Verifica toda afirmação sobre imigração e questões jurídicas em fontes primárias.
+- **Especialista em Posicionamento.** Mantém a mensagem ligada a quem a gente atende e ao motivo pelo qual essas pessoas deveriam se importar.
+- **Monitor de Concorrência.** Acompanha o que outros players do setor estão dizendo e lançando.
+- **Pesquisa de Engajamento.** Estuda contas parecidas e concorrentes para descobrir os horários e formatos que funcionam com esse tipo de público.
+- **Analista de Engajamento.** Lê o desempenho dos posts na ferramenta de agendamento e traz o resultado.
+- **Rotina diária de tendências.** Varre as notícias toda manhã e sugere ideias de post.
+
+Cada um é um assistente com instruções focadas, memória e algumas ferramentas. A maior parte do valor está nas passagens de bastão.
+
+## O fluxo, do começo ao fim
+
+```mermaid
+flowchart TD
+    accTitle: Como um post passa pelo time de agentes
+    accDescr: Uma varredura de tendências pela manhã gera duas ou três ideias. Arthur escolhe uma. O Redator escreve, o Revisor de Texto e o Checador de Fatos revisam, o renderizador monta o reel a partir de fundos sem texto, e o QA automatizado confere. Arthur aprova ou devolve para o Redator. Os reels aprovados são agendados em horários pesquisados, acompanhados depois da publicação, e os resultados alimentam a próxima rodada de ideias.
+    A[Varredura de tendências pela manhã] --> B[Coordenador propõe 2-3 ideias]
+    B --> C{{Arthur escolhe uma}}
+    C --> D[Redator escreve]
+    D --> E[Ciclo do Revisor de Texto]
+    E --> F[Ciclo do Checador de Fatos]
+    F --> G[Imagens de fundo sem texto]
+    G --> H[Renderizador: texto, logo, cards, narração]
+    H --> I[QA automatizado]
+    I --> J{{Arthur aprova?}}
+    J -- não --> D
+    J -- sim --> K[Agendado em horários pesquisados]
+    K --> L[Acompanhamento: confirma publicação, compartilha com apoiadores]
+    L --> M[Analista de Engajamento lê os resultados]
+    M --> B
+    class C,J human
+```
+
+### 1. As ideias chegam até mim
+
+Toda manhã uma rotina agendada procura nas notícias temas que importam para os nossos públicos. O coordenador transforma isso em duas ou três opções concretas de post, cada uma com um ângulo e um público-alvo. Eu escolho uma, normalmente em menos de um minuto. Na maioria dos dias, essa é a única decisão criativa que eu preciso tomar.
+
+### 2. Escrita e revisão
+
+O Redator escreve a legenda, o texto na tela e a narração. Depois o rascunho passa por dois ciclos de revisão.
+
+O Revisor de Texto procura qualquer coisa fora da marca: tom, tamanho, legibilidade, mistura de idiomas, ganchos que escondem o ponto principal e os sinais de sempre de texto escrito por IA. O português tem seus próprios sinais desse tipo, e texto genérico de IA em português fica duro rapidinho. Por isso existe um conjunto dedicado de regras anti-"cara de IA" para ele.
+
+O Checador de Fatos pega cada afirmação sobre vistos, prazos, taxas ou procedimentos e confere em fontes primárias. Se não dá para sustentar, a afirmação sai ou é reescrita. Os rascunhos voltam para o Redator até passarem pelos dois revisores.
+
+### 3. Imagens sem texto
+
+O visual começa com um modelo de imagem, mas eu nunca deixo ele escrever texto. Modelos de imagem ainda deformam letras e, mesmo quando acertam, você perde o controle sobre tamanho, posição e fontes da marca.
+
+Então o modelo só gera fundos limpos. Todo o texto entra por cima depois, numa etapa que eu controlo por completo.
+
+### 4. Renderizando o reel
+
+Um renderizador próprio pega esses fundos e aplica por cima o texto da marca, o logo e cards de informação. Ele adiciona uma narração com voz neural e gera um reel vertical pronto para o Instagram.
+
+Como a camada de texto é determinística, todo reel segue a mesma escala tipográfica, as mesmas cores e as mesmas regras de layout. O resultado fica consistente de um reel para o outro.
+
+### 5. QA automatizado
+
+Antes de chegar até mim, o reel passa por algumas verificações:
+
+- Uma prévia dentro de uma moldura de celular, para garantir que nada importante fique embaixo dos botões, da legenda ou da barra de perfil do Instagram.
+- Checagens quadro a quadro de elementos sobrepostos.
+- Uma revisão por IA do vídeo pronto, que assiste e escuta como um espectador faria.
+
+Essa última etapa pega mais coisa do que eu esperava. Um exemplo: uma voz em português lendo "for Firms" pode soar errada, porque tenta pronunciar palavras em inglês com as regras do português. A revisão aponta isso, e a correção é aplicada antes de eu ouvir.
+
+### 6. Minha aprovação
+
+Nada é publicado sem o meu sim explícito. Eu vejo o reel final, a legenda e o horário planejado. Aprovo, ou mando um comentário e ele volta para o ciclo.
+
+Essa é a parte mais importante do sistema inteiro. Os agentes fazem o trabalho, mas a marca continua sendo minha, e a responsabilidade pelo que ela diz também.
+
+### 7. Agendando no horário certo
+
+Os reels aprovados vão para um agendador de redes sociais, o Postiz, em horários escolhidos com base na pesquisa de engajamento. O agente de pesquisa analisou o desempenho de contas parecidas e de concorrentes ao longo dos dias e horários, então a agenda segue evidências e não palpites.
+
+### 8. Depois que vai ao ar
+
+Uma rotina de acompanhamento confirma que o reel realmente foi publicado. Depois ela compartilha o post por DM com um pequeno grupo de apoiadores, o que ajuda no alcance inicial. Mais tarde, o Analista de Engajamento puxa os dados de desempenho do agendador, e esses resultados alimentam a próxima rodada de planejamento.
+
+## Regras da marca como memória permanente
+
+O que faz esse sistema melhorar com o tempo é a memória. Toda vez que eu dou um feedback que deve valer para os próximos posts, ele vira uma regra permanente que os agentes envolvidos passam a seguir.
+
+Alguns exemplos do regulamento atual:
+
+- Só reels, uma ideia por quadro, letra grande.
+- Alternar posts claros e escuros nas cores da marca, para o feed ter ritmo.
+- Planos estáticos. Sem zoom, sem movimento de câmera.
+- Cortes secos, com transição só quando a história muda de ato.
+- Texto dentro das áreas seguras, longe da interface do Instagram.
+- Nada de aconselhamento jurídico, e um aviso legal em todo post.
+- Um idioma e um público por post.
+- Regras anti-"cara de IA" que limpam o texto em português.
+
+A maioria dessas regras começou como uma correção que eu fiz uma vez. Agora não preciso fazer de novo. O sistema melhora porque o meu feedback fica registrado.
+
+## Como é um dia
+
+Num dia recente, a rotina trouxe alguns temas e eu escolhi três. No fim do dia havia três reels planejados, escritos, revisados, renderizados, aprovados e agendados em horários noturnos escolhidos com base na pesquisa:
+
+- Um sobre o Visa Bulletin mais recente, para imigrantes.
+- Um sobre prazos de RFE e o que fazer quando você recebe um, para imigrantes.
+- Um sobre uma proposta de mudança no premium processing, voltado para escritórios de advocacia.
+
+A minha parte foi escolher os temas, revisar três reels prontos e dizer sim. Todo o resto rodou sem mim.
+
+## O que eu aprendi
+
+**Revisores especializados funcionam melhor que um agente que faz tudo.** Um revisor com uma única função e contexto limpo pega erros que quem escreveu não enxerga.
+
+**Mantenha uma pessoa como ponto de aprovação.** A automação deve tirar o trabalho braçal. Não deve tirar o julgamento. Um sim ou não claro no final preserva a qualidade e a responsabilidade.
+
+**Transforme feedback em regras permanentes.** Se você corrige a mesma coisa duas vezes, o sistema não está aprendendo. Registre a regra onde os agentes vão ler sempre.
+
+**Gere imagens sem texto e adicione o texto de forma determinística.** Você fica com um visual limpo e controle total sobre a parte que carrega a mensagem.
+
+**Confira os fatos em fontes primárias.** Principalmente num tema como imigração. Uma resposta errada dita com confiança é pior do que nenhum post.
+
+**Pesquise os horários antes de agendar.** Publicar quando o seu público está online custa pouco para acertar e sai caro ignorar.
+
+## Próximos passos
+
+Tenho duas novidades na lista, as duas pensadas para dar uma presença mais humana à marca sem quebrar o processo descrito acima.
+
+### Um avatar da marca com o HeyGen
+
+A ideia é ter um apresentador de IA consistente que vire o rosto da marca. Ele seria criado a partir de uma foto ou de um vídeo de uma pessoa real que tenha dado consentimento claro para esse uso.
+
+Esse apresentador poderia gravar explicações curtas: o que significa o novo Visa Bulletin, como ler o status de um caso, o que os escritórios devem acompanhar no mês seguinte. O mesmo vídeo poderia ser localizado e dublado em inglês, espanhol e português, o que faz muita diferença para um público que vive entre idiomas.
+
+Algumas coisas precisam estar certas antes de isso ir ao ar. O consentimento precisa ser explícito e documentado. Quem assiste deve sempre saber que o apresentador é uma IA, então esse aviso faz parte de todo vídeo. E o avatar passa pelo mesmo fluxo de todo o resto: revisão de texto, checagem de fatos, QA e minha aprovação. Um formato novo não ganha passe livre.
+
+### Uma voz reconhecível com o ElevenLabs
+
+Hoje os reels usam uma voz padrão de texto para fala. Funciona, mas não soa como ninguém em particular. O próximo passo é uma voz própria ou clonada para a marca, criada com os direitos e o consentimento adequados, no lugar da voz padrão.
+
+O objetivo é consistência. A mesma voz nos reels, nos vídeos com avatar e em todos os idiomas, para que as pessoas reconheçam a marca pelo som. Um dicionário de pronúncia para nomes de produtos e termos em inglês também acabaria com problemas como o "for Firms" soando estranho em português.
+
+Aqui também existem riscos a administrar. Os direitos de imagem e de voz precisam estar claros e por escrito. As plataformas cada vez mais aplicam selos de conteúdo gerado por IA, e o conteúdo deve ser transparente sobre isso desde o início. E o custo sobe conforme o volume cresce, então essa voz precisa se pagar em comparação com a voz padrão.
+
+## Quer isso na sua empresa?
+
+O que eu descrevi aqui exigiu muita iteração até ficar certo: os papéis, as passagens de bastão, as regras, o QA e as salvaguardas. A estrutura funciona para outras marcas e outros setores.
+
+Hoje eu monto esse sistema para empresas que querem uma presença constante e fiel à marca nas redes sociais sem contratar um time inteiro de conteúdo, e sem abrir mão do controle sobre o que é publicado. Se isso parece útil para você, fale comigo pelo [arthurdias.dev](https://arthurdias.dev).

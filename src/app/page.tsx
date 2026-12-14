@@ -11,7 +11,7 @@ import { arthurLifeline } from "@/src/lib/lifelines/arthur";
 export default async function Home() {
   const [projects, writings] = await Promise.all([
     getFeaturedProjects(),
-    getWritings(),
+    getWritings().then((all) => all.filter((w) => w.lang === "en")),
   ]);
 
   return (

@@ -209,11 +209,13 @@ function parseWriting(slug: string, raw: string): WritingEntry {
       (data.readingTime as string) ?? readingTimeFromText(body),
     tags: parseTags(data.tags),
     draft: Boolean(data.draft),
+    lang: (data.lang as string) ?? "en",
+    translation: data.translation as string | undefined,
     body,
   };
 }
 
-/** Published writing entries, newest first. */
+/** Published writing entries in every language, newest first. Lists show only `lang: en`. */
 export const getWritings = cache(async (): Promise<WritingEntry[]> => {
   const dir = join(CONTENT_DIR, "writing");
   const files = listDir(dir);
@@ -246,3 +248,28 @@ export const getWriting = cache(
     return entry;
   },
 );
+
+/** Stable anchor id for a heading's text. */
+export function headingId(text: string): string {
+  return text
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+/** `##` and `###` headings of a markdown body, skipping fenced code. */
+export function getHeadings(body: string) {
+  let inFence = false;
+  const headings: { id: string; text: string; depth: 2 | 3 }[] = [];
+  for (const line of body.split("\n")) {
+    if (line.startsWith("```")) inFence = !inFence;
+    const m = !inFence && /^(#{2,3}) (.+)$/.exec(line);
+    if (m) {
+      const text = m[2].trim();
+      headings.push({ id: headingId(text), text, depth: m[1].length as 2 | 3 });
+    }
+  }
+  return headings;
+}

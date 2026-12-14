@@ -9,7 +9,7 @@ export const metadata = {
 };
 
 export default async function WritingPage() {
-  const writings = await getWritings();
+  const writings = (await getWritings()).filter((w) => w.lang === "en");
 
   return (
     <div className="py-16 md:py-24">

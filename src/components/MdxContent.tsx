@@ -1,9 +1,24 @@
 import { MDXRemote } from "next-mdx-remote/rsc";
 import Image from "next/image";
+import { isValidElement } from "react";
+import { headingId } from "@/src/lib/content";
+import { Mermaid } from "./Mermaid";
+
+const anchor = (children: React.ReactNode) =>
+  typeof children === "string" ? headingId(children) : undefined;
 
 const baseComponents = {
+  pre: ({ children, ...props }: React.HTMLAttributes<HTMLPreElement>) => {
+    if (
+      isValidElement<{ className?: string; children?: string }>(children) &&
+      children.props.className === "language-mermaid"
+    ) {
+      return <Mermaid chart={String(children.props.children)} />;
+    }
+    return <pre {...props}>{children}</pre>;
+  },
   p: (props: React.HTMLAttributes<HTMLParagraphElement>) => (
-    <p className="text-muted" {...props} />
+    <p className="my-4 text-muted" {...props} />
   ),
   a: (props: React.AnchorHTMLAttributes<HTMLAnchorElement>) => (
     <a
@@ -29,10 +44,18 @@ const baseComponents = {
     <h1 className="mt-8 font-display text-3xl text-ink" {...props} />
   ),
   h2: (props: React.HTMLAttributes<HTMLHeadingElement>) => (
-    <h2 className="mt-8 font-display text-2xl text-ink" {...props} />
+    <h2
+      id={anchor(props.children)}
+      className="mt-14 scroll-mt-28 font-display text-2xl text-ink"
+      {...props}
+    />
   ),
   h3: (props: React.HTMLAttributes<HTMLHeadingElement>) => (
-    <h3 className="mt-6 font-display text-xl text-ink" {...props} />
+    <h3
+      id={anchor(props.children)}
+      className="mt-10 scroll-mt-28 font-display text-xl text-ink"
+      {...props}
+    />
   ),
   strong: (props: React.HTMLAttributes<HTMLElement>) => (
     <strong className="font-medium text-ink" {...props} />
