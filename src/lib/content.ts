@@ -248,3 +248,28 @@ export const getWriting = cache(
     return entry;
   },
 );
+
+/** Stable anchor id for a heading's text. */
+export function headingId(text: string): string {
+  return text
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+/** `##` and `###` headings of a markdown body, skipping fenced code. */
+export function getHeadings(body: string) {
+  let inFence = false;
+  const headings: { id: string; text: string; depth: 2 | 3 }[] = [];
+  for (const line of body.split("\n")) {
+    if (line.startsWith("```")) inFence = !inFence;
+    const m = !inFence && /^(#{2,3}) (.+)$/.exec(line);
+    if (m) {
+      const text = m[2].trim();
+      headings.push({ id: headingId(text), text, depth: m[1].length as 2 | 3 });
+    }
+  }
+  return headings;
+}

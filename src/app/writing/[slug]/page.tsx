@@ -1,5 +1,6 @@
 import { MdxContent } from "@/src/components/MdxContent";
-import { getWriting, getWritings } from "@/src/lib/content";
+import { ArticleToc } from "@/src/components/editorial/ArticleToc";
+import { getHeadings, getWriting, getWritings } from "@/src/lib/content";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -41,6 +42,7 @@ export default async function WritingArticlePage({ params }: PageProps) {
   if (!entry) notFound();
 
   const isPt = entry.lang === "pt-BR";
+  const headings = getHeadings(entry.body);
   const date = new Intl.DateTimeFormat(isPt ? "pt-BR" : "en-US", {
     year: "numeric",
     month: "long",
@@ -56,7 +58,7 @@ export default async function WritingArticlePage({ params }: PageProps) {
       >
         ← {isPt ? "Artigos" : "Writing"}
       </Link>
-      <header className="mt-10 max-w-2xl border-b border-rule pb-10">
+      <header className="mt-10 border-b border-rule pb-10">
         <p className="text-[0.7rem] uppercase tracking-label text-muted">
           <time dateTime={entry.date}>{date}</time>
           <span aria-hidden> · </span>
@@ -75,15 +77,25 @@ export default async function WritingArticlePage({ params }: PageProps) {
             </>
           ) : null}
         </p>
-        <h1 className="mt-5 font-display text-4xl leading-tight text-ink md:text-5xl">
+        <h1 className="mt-5 max-w-4xl text-balance font-display text-4xl leading-[1.08] tracking-tight text-ink md:text-5xl lg:text-6xl">
           {entry.title}
         </h1>
-        <p className="mt-6 text-lg leading-relaxed text-muted">
+        <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-muted">
           {entry.description}
         </p>
       </header>
-      <div className="prose-editorial mt-12 max-w-2xl space-y-5 text-base leading-relaxed text-ink [&_a]:text-copper [&_h2]:font-display [&_h2]:text-3xl [&_h2]:tracking-tight [&_li]:text-muted [&_p]:text-muted [&_strong]:text-ink">
-        <MdxContent source={entry.body} />
+      <div className="mt-12 lg:grid lg:grid-cols-[minmax(0,42rem)_minmax(0,1fr)] lg:gap-16">
+        <div className="prose-editorial text-[1.0625rem] leading-[1.75] text-ink [&_a]:text-copper [&_h2]:font-display [&_h2]:text-3xl [&_h2]:tracking-tight [&_li]:text-muted [&_p]:text-muted [&_strong]:text-ink">
+          <MdxContent source={entry.body} />
+        </div>
+        {headings.length > 2 ? (
+          <aside className="hidden w-60 justify-self-end lg:block">
+            <ArticleToc
+              headings={headings}
+              label={isPt ? "Nesta página" : "On this page"}
+            />
+          </aside>
+        ) : null}
       </div>
     </article>
   );

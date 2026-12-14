@@ -41,7 +41,26 @@ Each one is an assistant with focused instructions, memory and a few tools. Most
 
 ## The flow, end to end
 
-In short: a morning trend scan feeds two or three ideas, I pick one, it gets written and checked, rendered, QA'd, approved by me, scheduled, and its results feed the next round of planning. Here is each step.
+```mermaid
+flowchart TD
+    accTitle: How a post moves through the agent team
+    accDescr: A morning trend scan feeds two or three ideas. Arthur picks one. The Copywriter drafts it, the Copy Checker and Fact Checker review it, the renderer builds the reel from text-free backgrounds, and automated QA checks it. Arthur approves it or sends it back to the Copywriter. Approved reels are scheduled at researched times, followed up after posting, and their results feed the next round of ideas.
+    A[Morning trend scan] --> B[Coordinator proposes 2-3 ideas]
+    B --> C{{Arthur picks one}}
+    C --> D[Copywriter drafts]
+    D --> E[Copy Checker loop]
+    E --> F[Fact Checker loop]
+    F --> G[Text-free background images]
+    G --> H[Renderer: text, logo, cards, voiceover]
+    H --> I[Automated QA]
+    I --> J{{Arthur approves?}}
+    J -- no --> D
+    J -- yes --> K[Scheduled at researched times]
+    K --> L[Follow-up: confirm live, share with supporters]
+    L --> M[Engagement Analyst reads results]
+    M --> B
+    class C,J human
+```
 
 ### 1. Ideas come to me
 

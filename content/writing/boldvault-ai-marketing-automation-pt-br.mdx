@@ -43,7 +43,26 @@ Cada um é um assistente com instruções focadas, memória e algumas ferramenta
 
 ## O fluxo, do começo ao fim
 
-Resumindo: uma varredura de tendências pela manhã gera duas ou três ideias, eu escolho uma, ela é escrita e revisada, renderizada, passa pelo QA, recebe minha aprovação, é agendada, e os resultados alimentam a próxima rodada de planejamento. Veja cada etapa.
+```mermaid
+flowchart TD
+    accTitle: Como um post passa pelo time de agentes
+    accDescr: Uma varredura de tendências pela manhã gera duas ou três ideias. Arthur escolhe uma. O Redator escreve, o Revisor de Texto e o Checador de Fatos revisam, o renderizador monta o reel a partir de fundos sem texto, e o QA automatizado confere. Arthur aprova ou devolve para o Redator. Os reels aprovados são agendados em horários pesquisados, acompanhados depois da publicação, e os resultados alimentam a próxima rodada de ideias.
+    A[Varredura de tendências pela manhã] --> B[Coordenador propõe 2-3 ideias]
+    B --> C{{Arthur escolhe uma}}
+    C --> D[Redator escreve]
+    D --> E[Ciclo do Revisor de Texto]
+    E --> F[Ciclo do Checador de Fatos]
+    F --> G[Imagens de fundo sem texto]
+    G --> H[Renderizador: texto, logo, cards, narração]
+    H --> I[QA automatizado]
+    I --> J{{Arthur aprova?}}
+    J -- não --> D
+    J -- sim --> K[Agendado em horários pesquisados]
+    K --> L[Acompanhamento: confirma publicação, compartilha com apoiadores]
+    L --> M[Analista de Engajamento lê os resultados]
+    M --> B
+    class C,J human
+```
 
 ### 1. As ideias chegam até mim
 
